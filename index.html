@@ -219,7 +219,7 @@ const JOIN = {
   form: "https://docs.google.com/forms/d/e/1FAIpQLSeUomRRuQODcY8Ms1LyjH5XEJtNq2GBm7Jvu_-NJ0iZ-BSH7g/viewform",
   formFields: { role: "", price: "entry.32441681", lang: "", city: "entry.613778096" }, // prefill ids; the form has no role or language question
   /* The form asks for a price range, so each price on this page maps to the form's matching option. */
-  formPrice: { "3999": "₹3,000–₹4,000", "4999": "₹4,000–₹5,000", "5999": "₹5,000–₹7,000", "7999": "Above ₹7,000" },
+  formPrice: { "5999": "₹5,000–₹7,000", "6999": "₹5,000–₹7,000", "7999": "Above ₹7,000", "9999": "Above ₹7,000" },
   formCitySuffix: ", India",                  // the form asks for city and country
   whatsapp: "918430864255"                    // number with country code, digits only
 };
@@ -241,7 +241,7 @@ fit(); window.addEventListener("resize", fit);
 
 const opts = {
   role: [["reader", "Reader"], ["parent", "Parent"], ["student", "Student"], ["school", "Teacher or school"]],
-  price: [["3999", "₹3,999"], ["4999", "₹4,999"], ["5999", "₹5,999"], ["7999", "₹7,999"], ["no", "Wouldn't buy"]],
+  price: [["5999", "₹5,999"], ["6999", "₹6,999"], ["7999", "₹7,999"], ["9999", "₹9,999"], ["no", "Wouldn't buy"]],
   lang: [["English", "English"], ["Hindi", "Hindi"], ["Urdu", "Urdu"], ["Other", "Other"]]
 };
 const chip = (name, type) => ([v, t]) => `<label class="chip"><input type="${type}" name="${name}" value="${v}"><span>${t}</span></label>`;
