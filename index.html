@@ -216,9 +216,12 @@ footer{padding:28px max(5vw,16px) 40px;border-top:1px solid var(--rule)}
 {
 /* Where sign-ups go. Fill in one or both before sharing the page. */
 const JOIN = {
-  form: "",                                   // Google Form link, e.g. https://docs.google.com/forms/d/e/XXXX/viewform
-  formFields: { role: "", price: "", lang: "", city: "" }, // optional prefill ids, e.g. "entry.123456"
-  whatsapp: ""                                // number with country code, digits only, e.g. 919876543210
+  form: "https://docs.google.com/forms/d/e/1FAIpQLSeUomRRuQODcY8Ms1LyjH5XEJtNq2GBm7Jvu_-NJ0iZ-BSH7g/viewform",
+  formFields: { role: "", price: "entry.32441681", lang: "", city: "entry.613778096" }, // prefill ids; the form has no role or language question
+  /* The form asks for a price range, so each price on this page maps to the form's matching option. */
+  formPrice: { "3999": "₹3,000–₹4,000", "4999": "₹4,000–₹5,000", "5999": "₹5,000–₹7,000", "7999": "Above ₹7,000" },
+  formCitySuffix: ", India",                  // the form asks for city and country
+  whatsapp: "918430864255"                    // number with country code, digits only
 };
 
 const books = [["The Jungle Book", 62], ["Gitanjali", 15], ["Treasure Island", 100], ["Alice in Wonderland", 0]];
@@ -293,9 +296,10 @@ const links = () => {
   if (g) {
     const p = new URLSearchParams({ usp: "pp_url" });
     if (F.role && a.role) p.append(F.role, label("role", a.role));
-    if (F.price && a.price) p.append(F.price, label("price", a.price));
+    const pr = JOIN.formPrice ? JOIN.formPrice[a.price] : label("price", a.price);
+    if (F.price && pr) p.append(F.price, pr);
     if (F.lang) a.lang.forEach(l => p.append(F.lang, l));
-    if (F.city && a.city) p.append(F.city, a.city);
+    if (F.city && a.city) p.append(F.city, a.city + (JOIN.formCitySuffix || ""));
     g.href = JOIN.form + (JOIN.form.includes("?") ? "&" : "?") + p.toString();
   }
   if (w) w.href = "https://wa.me/" + JOIN.whatsapp + "?text=" + encodeURIComponent(text(read()));
