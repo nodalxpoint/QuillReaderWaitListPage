@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuillReader Waitlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, warm, honest — a small Indian team showing a prototype, no hype.
+   IDEA: a school library issue card, stamped in violet rubber-stamp ink.
+   PICTURE: the QuillReader drawn to its real case proportions, showing a class bookshelf on e-paper.
+   COLOUR and TYPE: e-paper grey ground, charcoal ink, violet stamp accent; Literata (an e-reading face) + Inter.
+   LAYOUT: device as the hero picture, issue-card spec list, dark schools band, one calm sign-up column. */
+:root{color-scheme:light dark;--bg:light-dark(#f2f1ed,#131417);--ink:light-dark(#17181b,#ebeae5);--mut:light-dark(#585a61,#a2a4aa);--rule:light-dark(#d5d3cb,#2d2f34);--card:light-dark(#fbfaf7,#1b1c20);--stamp:light-dark(#5733c4,#a991ff);--dark:#1d1e22;--paper:#e6e4dc}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:650;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,3.6vw,40px)}p{margin:0 0 1em;max-width:62ch}
+a{color:var(--stamp)}.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn.pri{background:var(--stamp);border-color:var(--stamp);color:#fff}
+.btn:focus-visible,input:focus-visible,.chip:focus-within{outline:3px solid var(--stamp);outline-offset:2px}
+.note{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.by{font-size:14px;color:var(--mut);margin-bottom:14px}
+.hero h1{font-size:clamp(34px,4.6vw,52px)}
+.lead{font-size:17px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.stamp{display:inline-block;border:3px double var(--stamp);color:var(--stamp);border-radius:6px;padding:4px 12px;font:600 14px Inter,sans-serif;transform:rotate(-3deg);margin-bottom:18px}
+.figdev{position:relative;width:100%;aspect-ratio:520/585}
+.figdev svg{position:absolute;inset:0;width:100%;height:100%}
+.figdev .lbl{font:500 15px Inter,sans-serif;fill:var(--ink)}
+.figdev .ld{stroke:var(--mut);stroke-width:1.2;fill:none}
+.cap{margin-top:6px}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.figdev{aspect-ratio:300/585;max-width:300px;margin:0 auto}.figdev .lbl,.figdev .ld{display:none}}
+</style>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <div class="by">QuillReader · by QuillSchool, Azamgarh, Uttar Pradesh</div>
+   <div class="stamp">Prototype · not for sale yet</div>
+   <h1>A pocket e-reader for Indian readers and schools</h1>
+   <p class="lead">A paper-like screen, real buttons, and nothing else. No apps, no browser, no notifications. Load free EPUB books from a microSD card, or get your class's books from your school.</p>
+   <p>We're building it in Azamgarh and testing the first prototype now. Tell us if you'd use one, and what you'd pay.</p>
+   <div class="acts"><a class="btn pri" href="#join">Join the waitlist</a><a class="btn" href="#card">See what's inside</a></div>
+  </div>
+  <div>
+   <div class="figdev">
+    <svg id="dev" viewBox="0 0 520 585" role="img" aria-label="Drawing of the QuillReader: a slim device with an e-paper screen showing a class bookshelf, and seven buttons below the screen">
+     <defs>
+      <linearGradient id="cs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3b41"/><stop offset=".55" stop-color="#232428"/><stop offset="1" stop-color="#17181b"/></linearGradient>
+      <linearGradient id="pp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ebe9e2"/><stop offset="1" stop-color="#dfddd5"/></linearGradient>
+      <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+      <g id="b"><rect x="-13" y="-13" width="26" height="26" rx="7" fill="#2c2d32" stroke="#4a4b52"/><rect x="-9" y="-10" width="18" height="6" rx="3" fill="#fff" opacity=".08"/></g>
+     </defs>
+     <ellipse cx="150" cy="566" rx="128" ry="12" fill="url(#sh)"/>
+     <rect x="20" y="10" width="260" height="543" rx="26" fill="url(#cs)"/>
+     <rect x="21.5" y="11.5" width="257" height="540" rx="25" fill="none" stroke="#fff" stroke-opacity=".13"/>
+     <rect x="43" y="44" width="215" height="354" rx="4" fill="#111"/>
+     <rect x="47" y="48" width="207" height="346" rx="2" fill="url(#pp)"/>
+     <g font-family="Literata,Georgia,serif" fill="#1b1b1b">
+      <text x="60" y="76" font-size="15" font-weight="650">Class 7 · My shelf</text>
+      <line x1="60" y1="88" x2="241" y2="88" stroke="#1b1b1b" stroke-width="1"/>
+      <g id="rows"></g>
+      <text x="60" y="380" font-size="11" fill="#555" font-family="Inter,sans-serif">Sample shelf · public-domain titles</text>
+     </g>
+     <use href="#b" x="58" y="487"/><use href="#b" x="112" y="487"/><use href="#b" x="150" y="487"/><use href="#b" x="188" y="487"/><use href="#b" x="242" y="487"/><use href="#b" x="150" y="449"/><use href="#b" x="150" y="525"/>
+     <g font-family="Inter,sans-serif" font-size="9" fill="#9a9ba2" text-anchor="middle"><text x="58" y="512">PWR</text><text x="242" y="512">BACK</text></g>
+     <path class="ld" d="M258 170H305"/><text class="lbl" x="312" y="166">4.26-inch e-paper</text><text class="lbl" x="312" y="186" fill-opacity=".7">800 × 480, no glare</text>
+     <path class="ld" d="M163 446L230 412H305"/><text class="lbl" x="312" y="417">Up and down: pick a book</text>
+     <path class="ld" d="M201 482L232 450H305"/><text class="lbl" x="312" y="455">Next page</text>
+     <path class="ld" d="M255 487H305"/><text class="lbl" x="312" y="492">Back</text>
+     <path class="ld" d="M20 334H8V560H305"/><text class="lbl" x="312" y="565">Books on a microSD card</text>
+    </svg>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+#card .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start}
+.issue{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:22px clamp(16px,3vw,28px) 10px;box-shadow:0 1px 0 var(--rule),0 12px 30px -18px rgba(0,0,0,.35)}
+.issue h3{font-size:20px;margin-bottom:12px}
+.issue dl{margin:0}
+.issue .r{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
+.issue dt{font-weight:600}.issue dd{margin:0}
+.issue .ok{position:absolute;right:16px;top:14px;transform:rotate(6deg);margin:0}
+@media(max-width:700px){#card .grid{grid-template-columns:1fr}.issue .r{grid-template-columns:1fr;gap:2px}.issue .ok{position:static;transform:rotate(-2deg);margin-bottom:10px}}
+</style>
+<section class="band" id="card">
+ <div class="wrap grid">
+  <div>
+   <h2>What's in the prototype</h2>
+   <p>It's a small reading device built around a 4.26-inch e-paper screen, an ESP32 chip and open-source reading software called CrossPoint Reader. It is not a Kindle and doesn't connect to any store.</p>
+   <p class="note">These are the prototype's parts. The final device may change after testing.</p>
+  </div>
+  <div class="issue">
+   <div class="stamp ok">Issued · Dec 2026</div>
+   <h3>QuillReader, first prototype</h3>
+   <dl>
+    <div class="r"><dt>Screen</dt><dd>4.26-inch e-paper, 800 × 480. It reflects light like paper instead of shining into your eyes.</dd></div>
+    <div class="r"><dt>Books</dt><dd>EPUB files on a microSD card. Free classics and children's books from Project Gutenberg, Standard Ebooks and StoryWeaver work.</dd></div>
+    <div class="r"><dt>Controls</dt><dd>Seven physical buttons. Turn pages with your thumb, no touchscreen needed.</dd></div>
+    <div class="r"><dt>Distractions</dt><dd>None. No apps, no browser, no games, no notifications.</dd></div>
+    <div class="r"><dt>Battery</dt><dd>E-paper uses power only when the page changes. We're measuring real battery life on the prototype now.</dd></div>
+    <div class="r"><dt>Not yet</dt><dd>No touchscreen and no front light. English books first.</dd></div>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<style>
+.why{border-top:1px solid var(--rule)}
+.why .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.why h3{font-size:21px}
+@media(max-width:800px){.why .cols{grid-template-columns:1fr}}
+</style>
+<section class="band why">
+ <div class="wrap">
+  <h2>Why we're building it</h2>
+  <div class="cols">
+   <div><h3>Reading without the phone</h3><p>A phone is a reading device with a hundred interruptions. QuillReader only shows the page, so a student can carry it to the library or on the bus and just read.</p></div>
+   <div><h3>Books that aren't tied to one store</h3><p>Amazon will stop selling Kindle e-books on Amazon.in from 27 February 2027, and UPI won't work for them after that. QuillReader reads open EPUB files, so your library stays yours.</p></div>
+   <div><h3>A price Indian families can manage</h3><p>Imported e-readers cost far more once shipping and customs are added. We're aiming much lower, with UPI payment and a local warranty when it launches.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.sch{background:var(--dark);color:#ecebe6}
+.sch .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.sch ul{list-style:none;margin:0;padding:0}
+.sch li{padding:14px 0;border-top:1px solid #3a3b41}
+.sch li b{display:block;font-family:Literata,Georgia,serif;font-size:19px;margin-bottom:2px}
+.sch .note{color:#b4b5bb}.sch a{color:#c4b5ff}
+@media(max-width:800px){.sch .grid{grid-template-columns:1fr}}
+</style>
+<section class="band sch">
+ <div class="wrap grid">
+  <div>
+   <h2>Made for school libraries</h2>
+   <p>QuillReader comes from the team behind QuillSchool, a school management system used by private schools in eastern Uttar Pradesh. We're planning a pilot with a few schools in 2027.</p>
+   <p>Teachers and school owners: choose "Teacher or school" in the form below to join the pilot list.</p>
+   <p class="note">Everything on the right is planned for the pilot, not built yet.</p>
+  </div>
+  <ul>
+   <li><b>Class sets</b>One shared set of readers per class, kept in the library or classroom.</li>
+   <li><b>Teacher sends the books</b>A teacher picks the books, and they appear on every reader in the class.</li>
+   <li><b>Reading progress</b>Teachers see who is reading and how far they've got.</li>
+   <li><b>Simple billing</b>Paid as a line in the school fee through QuillSchool, or by UPI.</li>
+  </ul>
+ </div>
+</section>
+
+<style>
+.join .col{max-width:640px;margin:0 auto}
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend{font-weight:600;margin-bottom:10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--rule);border-radius:999px;background:var(--card);white-space:nowrap}
+.chip input:checked+span{border-color:var(--stamp);background:var(--stamp);color:#fff}
+label.f{display:block;font-weight:600;margin-bottom:8px}
+input[type=text]{width:100%;min-height:48px;padding:0 14px;font:16px Inter,sans-serif;border:1.5px solid var(--rule);border-radius:10px;background:var(--card);color:var(--ink)}
+.sendrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+#msg{min-height:1.5em;margin-top:12px;font-weight:500}
+#msg.err{color:light-dark(#b3261e,#ff8a80)}
+</style>
+<section class="band join" id="join">
+ <div class="col">
+  <h2>Join the waitlist</h2>
+  <p>Four quick questions. They help us decide the price and who to build for first.</p>
+  <form id="f" novalidate>
+   <fieldset><legend>I am a…</legend><div class="chips" id="role"></div></fieldset>
+   <fieldset><legend>I'd pay up to…</legend><div class="chips" id="price"></div></fieldset>
+   <fieldset><legend>I read books in… <span class="note">(choose any)</span></legend><div class="chips" id="lang"></div></fieldset>
+   <div style="margin-bottom:22px"><label class="f" for="city">My city or town</label><input type="text" id="city" autocomplete="address-level2" placeholder="For example, Azamgarh"></div>
+   <div class="sendrow" id="send"></div>
+   <div id="msg" role="status" aria-live="polite"></div>
+  </form>
+ </div>
+</section>
+
+<style>
+.faq{border-top:1px solid var(--rule)}
+.faq .col{max-width:760px;margin:0 auto}
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:32px}
+details p{margin:10px 0 4px}
+footer{padding:28px max(5vw,16px) 40px;border-top:1px solid var(--rule)}
+</style>
+<section class="band faq">
+ <div class="col">
+  <h2>Questions</h2>
+  <details><summary>When can I buy one?</summary><p>Not yet. The first prototype is being tested now, then comes a small school pilot. People on the waitlist hear first.</p></details>
+  <details><summary>How much will it cost?</summary><p>We haven't decided, which is why we're asking. Our aim is well below what an imported e-reader costs in India.</p></details>
+  <details><summary>Can I read Hindi or Urdu books?</summary><p>English comes first. Indian-language books need extra font work, so tell us in the form which languages you read.</p></details>
+  <details><summary>Is this a Kindle?</summary><p>No. It's our own device running open-source reading software. It doesn't connect to the Kindle store, and it reads open EPUB files instead.</p></details>
+  <details><summary>Where do the books come from?</summary><p>Any EPUB file you own or download. Thousands of free, legal books are available from Project Gutenberg, Standard Ebooks and StoryWeaver. For schools, the teacher sends the class's books.</p></details>
+ </div>
+</section>
+<footer><div class="wrap note">QuillReader is a prototype by QuillSchool, Azamgarh, Uttar Pradesh · <a href="https://nodalxpoint.com/quillschool">nodalxpoint.com/quillschool</a> · <a href="mailto:lesani@nodalexpoint.com">lesani@nodalexpoint.com</a></div></footer>
+
+<script>
+{
+/* Where sign-ups go. Fill in one or both before sharing the page. */
+const JOIN = {
+  form: "",                                   // Google Form link, e.g. https://docs.google.com/forms/d/e/XXXX/viewform
+  formFields: { role: "", price: "", lang: "", city: "" }, // optional prefill ids, e.g. "entry.123456"
+  whatsapp: ""                                // number with country code, digits only, e.g. 919876543210
+};
+
+const books = [["The Jungle Book", 62], ["Gitanjali", 15], ["Treasure Island", 100], ["Alice in Wonderland", 0]];
+const rowsG = document.getElementById("rows");
+rowsG.innerHTML = books.map(([t, p], i) => {
+  const y = 118 + i * 62, w = Math.round(181 * p / 100);
+  const st = p === 100 ? "Finished" : p === 0 ? "New" : p + "% read";
+  return `<text x="60" y="${y}" font-size="14">${t}</text>
+  <rect x="60" y="${y + 10}" width="181" height="6" fill="none" stroke="#1b1b1b" stroke-width="1"/>
+  <rect x="60" y="${y + 10}" width="${w}" height="6" fill="#1b1b1b"/>
+  <text x="60" y="${y + 32}" font-size="11" font-family="Inter,sans-serif" fill="#444">${st}</text>`;
+}).join("") + `<rect x="54" y="${118 - 18}" width="193" height="56" fill="none" stroke="#1b1b1b" stroke-width="2" rx="3"/>`;
+
+const svg = document.getElementById("dev");
+const fit = () => svg.setAttribute("viewBox", window.innerWidth <= 600 ? "0 0 300 585" : "0 0 520 585");
+fit(); window.addEventListener("resize", fit);
+
+const opts = {
+  role: [["reader", "Reader"], ["parent", "Parent"], ["student", "Student"], ["school", "Teacher or school"]],
+  price: [["3999", "₹3,999"], ["4999", "₹4,999"], ["5999", "₹5,999"], ["7999", "₹7,999"], ["no", "Wouldn't buy"]],
+  lang: [["English", "English"], ["Hindi", "Hindi"], ["Urdu", "Urdu"], ["Other", "Other"]]
+};
+const chip = (name, type) => ([v, t]) => `<label class="chip"><input type="${type}" name="${name}" value="${v}"><span>${t}</span></label>`;
+document.getElementById("role").innerHTML = opts.role.map(chip("role", "radio")).join("");
+document.getElementById("price").innerHTML = opts.price.map(chip("price", "radio")).join("");
+document.getElementById("lang").innerHTML = opts.lang.map(chip("lang", "checkbox")).join("");
+
+const f = document.getElementById("f"), msg = document.getElementById("msg"), city = document.getElementById("city");
+const label = (k, v) => (opts[k].find(o => o[0] === v) || [, v])[1];
+const read = () => ({
+  role: (f.querySelector("input[name=role]:checked") || {}).value || "",
+  price: (f.querySelector("input[name=price]:checked") || {}).value || "",
+  lang: [...f.querySelectorAll("input[name=lang]:checked")].map(i => i.value),
+  city: city.value.trim()
+});
+const say = (t, err) => { msg.textContent = t; msg.className = err ? "err" : ""; };
+
+try {
+  const s = JSON.parse(localStorage.getItem("qr-join") || "{}");
+  if (s.role) { const i = f.querySelector(`input[name=role][value="${s.role}"]`); if (i) i.checked = true; }
+  if (s.price) { const i = f.querySelector(`input[name=price][value="${s.price}"]`); if (i) i.checked = true; }
+  (s.lang || []).forEach(v => { const i = f.querySelector(`input[name=lang][value="${v}"]`); if (i) i.checked = true; });
+  if (s.city) city.value = s.city;
+} catch (e) {}
+f.addEventListener("change", () => { try { localStorage.setItem("qr-join", JSON.stringify(read())); } catch (e) {} });
+f.addEventListener("submit", e => e.preventDefault());
+
+const text = a => [
+  "Hi, I'd like to join the QuillReader waitlist.",
+  "I am: " + label("role", a.role),
+  "I'd pay up to: " + label("price", a.price),
+  "I read in: " + (a.lang.join(", ") || "not given"),
+  "City: " + (a.city || "not given")
+].join("\n");
+const ok = a => { if (!a.role || !a.price) { say("Please choose who you are and a price first.", true); return false; } return true; };
+
+const send = document.getElementById("send");
+const btns = [];
+if (JOIN.form) btns.push(`<a class="btn pri" id="goForm" target="_blank" rel="noopener" href="${JOIN.form}">Join the waitlist</a>`);
+if (JOIN.whatsapp) btns.push(`<a class="btn ${JOIN.form ? "" : "pri"}" id="goWa" target="_blank" rel="noopener" href="https://wa.me/${JOIN.whatsapp}">Send on WhatsApp</a>`);
+if (btns.length) {
+  btns.push(`<button type="button" class="btn" id="copy">Copy my answers</button>`);
+  send.innerHTML = btns.join("");
+} else {
+  send.innerHTML = `<p class="note">The waitlist opens when we share the working prototype. Your answers are saved on this device until then.</p>`;
+}
+
+/* Keep each link's address up to date with the answers, so a plain click opens it. */
+const links = () => {
+  const a = read(), F = JOIN.formFields;
+  const g = document.getElementById("goForm"), w = document.getElementById("goWa");
+  if (g) {
+    const p = new URLSearchParams({ usp: "pp_url" });
+    if (F.role && a.role) p.append(F.role, label("role", a.role));
+    if (F.price && a.price) p.append(F.price, label("price", a.price));
+    if (F.lang) a.lang.forEach(l => p.append(F.lang, l));
+    if (F.city && a.city) p.append(F.city, a.city);
+    g.href = JOIN.form + (JOIN.form.includes("?") ? "&" : "?") + p.toString();
+  }
+  if (w) w.href = "https://wa.me/" + JOIN.whatsapp + "?text=" + encodeURIComponent(text(read()));
+};
+links();
+f.addEventListener("input", links);
+f.addEventListener("change", links);
+
+send.addEventListener("click", e => {
+  const id = e.target.id; if (!id) return;
+  const a = read();
+  if (!ok(a)) { e.preventDefault(); return; }
+  links();
+  if (id === "goForm") say("The sign-up form has opened. Add your name and number there to finish.");
+  else if (id === "goWa") say("WhatsApp has opened with your answers. Press send to join.");
+  else if (id === "copy") navigator.clipboard.writeText(text(a)).then(() => say("Copied. Paste it in a message to us."), () => say("Couldn't copy here. Use the other button instead.", true));
+});
+}
+</script>
+</body>
+</html>
