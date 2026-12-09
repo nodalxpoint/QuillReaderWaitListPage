@@ -42,17 +42,19 @@ a{color:var(--stamp)}.wrap{max-width:1240px;margin:0 auto}
 .figdev .lbl{font:500 15px Inter,sans-serif;fill:var(--ink)}
 .figdev .ld{stroke:var(--mut);stroke-width:1.2;fill:none}
 .cap{margin-top:6px}
+.spots{margin:14px 0 0;font-weight:600;color:var(--stamp)}
 @media(max-width:600px){.hero{grid-template-columns:1fr}.figdev{aspect-ratio:300/585;max-width:300px;margin:0 auto}.figdev .lbl,.figdev .ld{display:none}}
 </style>
 <header class="band">
  <div class="wrap hero">
   <div>
    <div class="by">QuillReader · by QuillSchool, Delhi</div>
-   <div class="stamp">Prototype · not for sale yet</div>
+   <div class="stamp">Early-bird list · first 500</div>
    <h1>A pocket e-reader for Indian readers and schools</h1>
    <p class="lead">A paper-like screen, real buttons, and nothing else. No apps, no browser, no notifications. Load free EPUB books from a microSD card, or get your class's books from your school.</p>
-   <p>We're building it in Delhi, for readers across India, and testing the first prototype now. Tell us if you'd use one, and what you'd pay.</p>
-   <div class="acts"><a class="btn pri" href="#join">Join the waitlist</a><a class="btn" href="#card">See what's inside</a></div>
+   <p>We're building it in Delhi, for readers across India, and getting ready for production. The first 500 people on the waitlist get the first chance to buy, at an early-bird price. No payment now.</p>
+   <div class="acts"><a class="btn pri" href="#join">Join the first 500</a><a class="btn" href="#card">See what's inside</a></div>
+   <p class="spots" data-spots>Limited to the first 500 sign-ups.</p>
   </div>
   <div>
    <div class="figdev">
@@ -179,8 +181,10 @@ input[type=text]{width:100%;min-height:48px;padding:0 14px;font:16px Inter,sans-
 </style>
 <section class="band join" id="join">
  <div class="col">
-  <h2>Join the waitlist</h2>
-  <p>Four quick questions. They help us decide the price and who to build for first.</p>
+  <h2>Join the first 500</h2>
+  <p>The first 500 people on the waitlist get the first chance to buy QuillReader, at an early-bird price below the launch price. Joining is free and you pay nothing now.</p>
+  <p class="spots" data-spots style="margin:0 0 1em">Limited to the first 500 sign-ups.</p>
+  <p>Four quick questions first. They help us set the price and decide who to build for.</p>
   <form id="f" novalidate>
    <fieldset><legend>I am a…</legend><div class="chips" id="role"></div></fieldset>
    <fieldset><legend>I'd pay up to…</legend><div class="chips" id="price"></div></fieldset>
@@ -203,8 +207,8 @@ footer{padding:28px max(5vw,16px) 40px;border-top:1px solid var(--rule)}
 <section class="band faq">
  <div class="col">
   <h2>Questions</h2>
-  <details><summary>When can I buy one?</summary><p>Not yet. The first prototype is being tested now, then comes a small school pilot. People on the waitlist hear first.</p></details>
-  <details><summary>How much will it cost?</summary><p>We haven't decided, which is why we're asking. Our aim is well below what an imported e-reader costs in India.</p></details>
+  <details><summary>When can I buy one?</summary><p>Not yet. We're moving from prototype to production. The first 500 people on the waitlist get the first chance to buy, before anyone else, and we'll contact you when devices are ready. No payment until then.</p></details>
+  <details><summary>How much will it cost?</summary><p>The launch price isn't fixed yet, which is why we ask what you'd pay. The first 500 people on the waitlist get an early-bird price below the launch price.</p></details>
   <details><summary>Can I read Hindi or Urdu books?</summary><p>English comes first. Indian-language books need extra font work, so tell us in the form which languages you read.</p></details>
   <details><summary>Is this a Kindle?</summary><p>No. It's our own device running open-source reading software. It doesn't connect to the Kindle store, and it reads open EPUB files instead.</p></details>
   <details><summary>Where do the books come from?</summary><p>Any EPUB file you own or download. Thousands of free, legal books are available from Project Gutenberg, Standard Ebooks and StoryWeaver. For schools, the teacher sends the class's books.</p></details>
@@ -221,8 +225,28 @@ const JOIN = {
   /* The form asks for a price range, so each price on this page maps to the form's matching option. */
   formPrice: { "5999": "₹5,000–₹7,000", "6999": "₹5,000–₹7,000", "7999": "Above ₹7,000", "9999": "Above ₹7,000" },
   formCitySuffix: ", India",                  // the form asks for city and country
-  whatsapp: "918430864255"                    // number with country code, digits only
+  whatsapp: "918430864255",                   // number with country code, digits only
+  spots: 500,                                 // size of the early-bird list
+  /* Live "spots left" counter: a Google Sheet cell with the sign-up count, published to the web as CSV.
+     Leave empty to show "Limited to the first 500 sign-ups" instead. */
+  countCsv: ""
 };
+
+{
+  const els = document.querySelectorAll("[data-spots]");
+  if (JOIN.countCsv && els.length) {
+    fetch(JOIN.countCsv, { cache: "no-store" }).then(r => r.ok ? r.text() : Promise.reject())
+      .then(t => {
+        const n = parseInt(t.replace(/[^0-9]/g, ""), 10);
+        if (!(n >= 0)) return;
+        const left = Math.max(0, JOIN.spots - n);
+        const msg = left > 0
+          ? `${left.toLocaleString("en-IN")} of ${JOIN.spots} early-bird spots left.`
+          : `All ${JOIN.spots} early-bird spots are taken. Join anyway and we'll tell you when the next batch opens.`;
+        els.forEach(e => e.textContent = msg);
+      }).catch(() => {});
+  }
+}
 
 const books = [["The Jungle Book", 62], ["Gitanjali", 15], ["Treasure Island", 100], ["Alice in Wonderland", 0]];
 const rowsG = document.getElementById("rows");
