@@ -115,7 +115,7 @@ a{color:var(--stamp)}.wrap{max-width:1240px;margin:0 auto}
     <div class="r"><dt>Controls</dt><dd>Seven physical buttons. Turn pages with your thumb, no touchscreen needed.</dd></div>
     <div class="r"><dt>Distractions</dt><dd>None. No apps, no browser, no games, no notifications.</dd></div>
     <div class="r"><dt>Battery</dt><dd>E-paper uses power only when the page changes. We're measuring real battery life on the prototype now.</dd></div>
-    <div class="r"><dt>Not yet</dt><dd>No touchscreen and no front light. English books first.</dd></div>
+    <div class="r"><dt>Not yet</dt><dd>The basic model has no touchscreen or front light. Versions with a warm front light, and with touch plus front light, are planned. English books first.</dd></div>
    </dl>
   </div>
  </div>
@@ -187,7 +187,7 @@ input[type=text]{width:100%;min-height:48px;padding:0 14px;font:16px Inter,sans-
   <p>Four quick questions first. They help us set the price and decide who to build for.</p>
   <form id="f" novalidate>
    <fieldset><legend>I am a…</legend><div class="chips" id="role"></div></fieldset>
-   <fieldset><legend>I'd pay up to…</legend><div class="chips" id="price"></div></fieldset>
+   <fieldset><legend>The version I'd buy…</legend><div class="chips" id="price"></div></fieldset>
    <fieldset><legend>I read books in… <span class="note">(choose any)</span></legend><div class="chips" id="lang"></div></fieldset>
    <div style="margin-bottom:22px"><label class="f" for="city">My city or town</label><input type="text" id="city" autocomplete="address-level2" placeholder="For example, Delhi"></div>
    <div class="sendrow" id="send"></div>
@@ -222,8 +222,8 @@ footer{padding:28px max(5vw,16px) 40px;border-top:1px solid var(--rule)}
 const JOIN = {
   form: "https://docs.google.com/forms/d/e/1FAIpQLSeUomRRuQODcY8Ms1LyjH5XEJtNq2GBm7Jvu_-NJ0iZ-BSH7g/viewform",
   formFields: { role: "", price: "entry.32441681", lang: "", city: "entry.613778096" }, // prefill ids; the form has no role or language question
-  /* The form asks for a price range, so each price on this page maps to the form's matching option. */
-  formPrice: { "5999": "₹5,000–₹7,000", "6999": "₹5,000–₹7,000", "7999": "Above ₹7,000", "9999": "Above ₹7,000" },
+  /* Each version on this page maps to the form's option text, which must match it exactly. Update both if the form changes. */
+  formPrice: { "5999": "INR 5,999 (basic no touch and no light)", "6999": "INR 6,999 (Front light: warm front light)", "8999": "INR 8999 (touch + front light)", "no": "Wouldn't buy" },
   formCitySuffix: ", India",                  // the form asks for city and country
   whatsapp: "918430864255",                   // number with country code, digits only
   spots: 500,                                 // size of the early-bird list
@@ -265,7 +265,7 @@ fit(); window.addEventListener("resize", fit);
 
 const opts = {
   role: [["reader", "Reader"], ["parent", "Parent"], ["student", "Student"], ["school", "Teacher or school"]],
-  price: [["5999", "₹5,999"], ["6999", "₹6,999"], ["7999", "₹7,999"], ["9999", "₹9,999"], ["no", "Wouldn't buy"]],
+  price: [["5999", "₹5,999 · Basic"], ["6999", "₹6,999 · Front light"], ["8999", "₹8,999 · Touch + front light"], ["no", "Wouldn't buy"]],
   lang: [["English", "English"], ["Hindi", "Hindi"], ["Urdu", "Urdu"], ["Other", "Other"]]
 };
 const chip = (name, type) => ([v, t]) => `<label class="chip"><input type="${type}" name="${name}" value="${v}"><span>${t}</span></label>`;
@@ -296,7 +296,7 @@ f.addEventListener("submit", e => e.preventDefault());
 const text = a => [
   "Hi, I'd like to join the QuillReader waitlist.",
   "I am: " + label("role", a.role),
-  "I'd pay up to: " + label("price", a.price),
+  "Version I'd buy: " + label("price", a.price),
   "I read in: " + (a.lang.join(", ") || "not given"),
   "City: " + (a.city || "not given")
 ].join("\n");
